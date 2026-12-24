@@ -1,3 +1,5 @@
+package com.example;
+
 import com.sun.net.httpserver.*;
 import java.io.IOException;
 import java.net.InetSocketAddress;
