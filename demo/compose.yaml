@@ -1,0 +1,63 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${PCMONITOR_DB_PASSWORD:?Set PCMONITOR_DB_PASSWORD in .env}
+    volumes:
+      - sql_data:/var/opt/mssql
+    networks:
+      - database
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1" >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: ${PCMONITOR_DB_PASSWORD:?Set PCMONITOR_DB_PASSWORD in .env}
+    entrypoint:
+      - /opt/mssql-tools18/bin/sqlcmd
+      - -S
+      - db
+      - -U
+      - sa
+      - -C
+      - -b
+      - -Q
+      - "IF DB_ID(N'MyDb') IS NULL EXEC(N'CREATE DATABASE [MyDb]');"
+    networks:
+      - database
+
+  app:
+    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      PCMONITOR_HTTP_BIND: 0.0.0.0
+      PCMONITOR_DB_URL: "jdbc:sqlserver://db:1433;databaseName=MyDb;encrypt=true;trustServerCertificate=true;"
+      PCMONITOR_DB_USER: sa
+      PCMONITOR_DB_PASSWORD: ${PCMONITOR_DB_PASSWORD:?Set PCMONITOR_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${PCMONITOR_HTTP_PORT:-8081}:8080"
+    networks:
+      - default
+      - database
+    restart: unless-stopped
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  sql_data:

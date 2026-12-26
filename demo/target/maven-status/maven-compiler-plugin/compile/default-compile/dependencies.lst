@@ -1,0 +1,11 @@
+classpath:C:\Users\scheb\.m2\repository\com\h2database\h2\2.3.232\h2-2.3.232.jar	2651157:1723480569000
+classpath:C:\Users\scheb\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar	132690:1798298830927
+classpath:C:\Users\scheb\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar	78494:1798198826736
+classpath:C:\Users\scheb\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar	597807:1798198826866
+classpath:C:\Users\scheb\.m2\repository\com\github\oshi\oshi-core\7.9.0\oshi-core-7.9.0.jar	543628:1798294918578
+classpath:C:\Users\scheb\.m2\repository\com\github\oshi\oshi-common\7.9.0\oshi-common-7.9.0.jar	1295714:1798294918856
+classpath:C:\Users\scheb\.m2\repository\net\java\dev\jna\jna-jpms\5.19.1\jna-jpms-5.19.1.jar	1951454:1798294919201
+classpath:C:\Users\scheb\.m2\repository\net\java\dev\jna\jna-platform-jpms\5.19.1\jna-platform-jpms-5.19.1.jar	1417103:1798294919270
+classpath:C:\Users\scheb\.m2\repository\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar	70255:1798294919118
+classpath:C:\Users\scheb\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar	1658755:1798198826655
+classpath:C:\Users\scheb\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\12.8.1.jre11\mssql-jdbc-12.8.1.jre11.jar	1476685:1797353387880
