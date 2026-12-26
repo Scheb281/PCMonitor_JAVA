@@ -39,7 +39,6 @@ public class MetricsAssembly {
         double memory = comp.GetMemory();
         long process = comp.GetCountProcess();
         List<ScanDisks.DiskStatus> disks = comp.GetStatusDisks();
-        // Prime the CPU counter before the existing one-second process sample.
         comp.GetLoadCPU();
         List<DataBase.ProcessMetric> processes = comp.GetProcessMetrics();
         double cpu = comp.GetLoadCPU();
